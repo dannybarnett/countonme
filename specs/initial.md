@@ -2,7 +2,7 @@
 title: "countonme: what it is and version 1"
 description: "The product idea, the method behind it, and the scope of the first version, built for one person."
 status: "Draft"
-version: "0.2.0"
+version: "0.3.0"
 date: "2027-01-01"
 authors:
   - name: "Danny Barnett"
@@ -13,7 +13,7 @@ tags:
 ---
 # countonme: what it is and version 1
 
-Status: Draft. Nothing here is decided until Danny approves it by merging it. Items marked **Proposed** are defaults chosen so the document is complete; each is listed under "Open questions".
+Status: Draft. Nothing here is decided until Danny approves it by merging it. Decisions are recorded in section 6.
 
 ## 1. The idea
 
@@ -89,24 +89,26 @@ The first user's goals are private, but they show the shapes the model needs:
 - A build project with a daily ceiling of hours, part of it done by unattended agents.
 - A search or pursuit whose activities vary week to week.
 
-## 6. Proposals awaiting a decision
+## 6. Decisions
 
-| # | Proposal | Why |
+P1 to P9 were proposals in the first draft and were accepted by Danny on 1 January 2027, along with D10 to D12.
+
+| # | Decision | Why |
 |---|---|---|
-| P1 | **Proposed:** Next.js on Vercel with Supabase (Postgres with Row Level Security), separate development and production projects | Same stack and habits as Danny's earlier project; Row Level Security gives principle 2 |
-| P2 | **Proposed:** in version 1 the "central calendar" is the tool's own table of blocks, synced one way out to Google Calendar and checked by reading back | The smallest thing that keeps the central calendar idea without two-way sync |
-| P3 | **Proposed:** blocks go on the person's main Google calendar, tagged so the tool can find them again; protected blocks show as busy and movable blocks as free | Protecting time means colleagues and booking tools see it as taken, and they look at the main calendar. A separate "countonme" calendar would be tidier but would not block invitations |
-| P4 | **Proposed:** the iMessage sender is a small script on a Mac of Danny's that stays on that polls the app for messages to send and posts replies back | Apple offers no sending API; the Mac stays private and the app needs no inbound access to it |
-| P5 | **Proposed:** check-in at 20:30 and a morning note at 07:00, New York time, both settings | A starting point |
-| P6 | **Proposed:** the model, when used, is called with Danny's own key through a single provider interface | Principle 4 |
-| P7 | **Proposed:** goals, the time budget and commitments are exposed through a Model Context Protocol (MCP) server, so an assistant the person already uses (Claude, ChatGPT and others) can read them and record check-ins | Meets people where they already talk to an assistant; not built in the first week unless it is cheap |
-| P8 | **Proposed:** one source of check-ins. If an assistant runs the check-in it writes the result back and countonme stays silent, with a single fallback nudge if nothing is recorded by a set time | Avoids being nagged twice from two places |
-| P9 | **Proposed:** private goals and work goals share one platform behind a strict privacy wall. The account belongs to the person; an employer can see that time is blocked but not why | A differentiator, and the reason the data model separates goal visibility from block visibility from the start. Version 1 starts with private goals |
+| P1 | Decided 1 January 2027: Next.js on Vercel with Supabase (Postgres with Row Level Security), separate development and production projects | Same stack and habits as Danny's earlier project; Row Level Security gives principle 2 |
+| P2 | Decided 1 January 2027: in version 1 the "central calendar" is the tool's own table of blocks, synced one way out to Google Calendar and checked by reading back | The smallest thing that keeps the central calendar idea without two-way sync |
+| P3 | Decided 1 January 2027: blocks go on the person's main Google calendar, tagged so the tool can find them again; protected blocks show as busy and movable blocks as free | Protecting time means colleagues and booking tools see it as taken, and they look at the main calendar. A separate "countonme" calendar would be tidier but would not block invitations |
+| P4 | Decided 1 January 2027: the iMessage sender is a small script on a Mac of Danny's that stays on that polls the app for messages to send and posts replies back | Apple offers no sending API; the Mac stays private and the app needs no inbound access to it |
+| P5 | Decided 1 January 2027: check-in at 20:30 and a morning note at 07:00, New York time, both settings | A starting point |
+| P6 | Decided 1 January 2027: the model, when used, is called with Danny's own key through a single provider interface | Principle 4 |
+| P7 | Decided 1 January 2027: goals, the time budget and commitments are exposed through a Model Context Protocol (MCP) server, so an assistant the person already uses (Claude, ChatGPT and others) can read them and record check-ins | Meets people where they already talk to an assistant; not built in the first week unless it is cheap |
+| P8 | Decided 1 January 2027: one source of check-ins. If an assistant runs the check-in it writes the result back and countonme stays silent, with a single fallback nudge if nothing is recorded by a set time | Avoids being nagged twice from two places |
+| P9 | Decided 1 January 2027: private goals and work goals share one platform behind a strict privacy wall. The account belongs to the person; an employer can see that time is blocked but not why | A differentiator, and the reason the data model separates goal visibility from block visibility from the start. Version 1 starts with private goals |
+| D10 | Decided 1 January 2027: when an invitation clashes with a protected block, the tool warns the person. It never declines for them | The person decides |
+| D11 | Decided 1 January 2027: rest days per goal and hours that must never be booked are settings each person configures | Not a product rule |
+| D12 | Decided 1 January 2027: demonstrations may use Danny's own goals. They are still data in his account and never content in this repository | He is customer zero |
 
 ## 7. Open questions
 
-1. Are P1 to P9 accepted?
-2. Should protected blocks decline clashing invitations automatically, or only warn?
-3. Which days are rest days for each goal, and are there hours the tool must never book?
-4. How should the first user's private goals be shown in demonstrations: a fictional set of goals, or his own with details changed?
-5. What is the public name of the code repository?
+1. Which model provider does the first user's key belong to?
+2. Does the assistant connector (P7) need to be in the first week, or can it follow the check-in loop?
