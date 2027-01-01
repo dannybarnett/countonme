@@ -161,6 +161,6 @@ A `specs/setup.md` will give these step by step.
 | A2 | **Proposed:** scheduled jobs run on Vercel's scheduler every five minutes and work out from each person's time zone what is due | Simple, and already per person |
 | A3 | **Proposed:** the bridge is Python run with `uv`, in this repository | Same habit as earlier work; visible to anyone who wants to run their own |
 | A4 | **Proposed:** structured replies by iMessage use a short numbered form, with free text as a fallback read by the model | Keeps most check-ins free of model calls |
-| R1 | **Risk:** while a Google sign-in client is in its testing state, Google may end calendar access after seven days, so Danny would sign in again weekly until the client is published and verified | To be checked against Google's current rules in `setup.md` |
+| R1 | **Risk:** while a Google sign-in client is External and in its testing state, Google ends calendar access after seven days | Avoided by an Internal audience or by publishing without verification; see `setup.md`, "Audience and the seven day rule" |
 | R2 | **Risk:** reading replies on the Mac depends on permissions and a message store that Apple can change | The bridge is small and replaceable; replies can also be given on the web page |
 | R3 | **Risk:** the Monday date leaves no slack. If phase 2 slips, blocks for the first week can be written by the planner from a script while the pages are finished | Keeps the date that matters |
