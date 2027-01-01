@@ -2,7 +2,7 @@
 title: "countonme: what it is and version 1"
 description: "The product idea, the method behind it, and the scope of the first version, built for one person."
 status: "Draft"
-version: "0.1.0"
+version: "0.2.0"
 date: "2027-01-01"
 authors:
   - name: "Danny Barnett"
@@ -48,6 +48,8 @@ Recorded so that version 1 does not block it. None of it is built now.
 - **Open source.** Anyone can run it on their own infrastructure. A hosted service exists for those who would rather not.
 - **A central calendar per person** inside the tool, federating out to the person's own calendars on several services. What is portable between services (labels, hashtags, colours) needs study.
 - **Nag channels** chosen by the person: iMessage, WhatsApp, SMS, Slack, Discord and others.
+- **Working with assistants.** People increasingly have a personal assistant already. countonme should work through it where one exists, so the person is not nagged from two sources.
+- **Private and work goals on one platform**, with the person in control of what an employer can see.
 
 ## 4. Principles for the design
 
@@ -93,14 +95,17 @@ The first user's goals are private, but they show the shapes the model needs:
 |---|---|---|
 | P1 | **Proposed:** Next.js on Vercel with Supabase (Postgres with Row Level Security), separate development and production projects | Same stack and habits as Danny's earlier project; Row Level Security gives principle 2 |
 | P2 | **Proposed:** in version 1 the "central calendar" is the tool's own table of blocks, synced one way out to Google Calendar and checked by reading back | The smallest thing that keeps the central calendar idea without two-way sync |
-| P3 | **Proposed:** blocks go to a dedicated Google calendar named "countonme", not the primary calendar | Easy to see, hide and remove; protected blocks still show as busy |
+| P3 | **Proposed:** blocks go on the person's main Google calendar, tagged so the tool can find them again; protected blocks show as busy and movable blocks as free | Protecting time means colleagues and booking tools see it as taken, and they look at the main calendar. A separate "countonme" calendar would be tidier but would not block invitations |
 | P4 | **Proposed:** the iMessage sender is a small script on a Mac of Danny's that stays on that polls the app for messages to send and posts replies back | Apple offers no sending API; the Mac stays private and the app needs no inbound access to it |
 | P5 | **Proposed:** check-in at 20:30 and a morning note at 07:00, New York time, both settings | A starting point |
 | P6 | **Proposed:** the model, when used, is called with Danny's own key through a single provider interface | Principle 4 |
+| P7 | **Proposed:** goals, the time budget and commitments are exposed through a Model Context Protocol (MCP) server, so an assistant the person already uses (Claude, ChatGPT and others) can read them and record check-ins | Meets people where they already talk to an assistant; not built in the first week unless it is cheap |
+| P8 | **Proposed:** one source of check-ins. If an assistant runs the check-in it writes the result back and countonme stays silent, with a single fallback nudge if nothing is recorded by a set time | Avoids being nagged twice from two places |
+| P9 | **Proposed:** private goals and work goals share one platform behind a strict privacy wall. The account belongs to the person; an employer can see that time is blocked but not why | A differentiator, and the reason the data model separates goal visibility from block visibility from the start. Version 1 starts with private goals |
 
 ## 7. Open questions
 
-1. Are P1 to P6 accepted?
+1. Are P1 to P9 accepted?
 2. Should protected blocks decline clashing invitations automatically, or only warn?
 3. Which days are rest days for each goal, and are there hours the tool must never book?
 4. How should the first user's private goals be shown in demonstrations: a fictional set of goals, or his own with details changed?
